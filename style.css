@@ -1,0 +1,24 @@
+:root{box-sizing:border-box;--red:#f5120f;--ink:#12090a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--red);font-family:"Inter Tight",system-ui,sans-serif}
+#track{height:520vh;position:relative}
+#stick{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--red)}
+header{position:absolute;top:0;left:0;right:0;z-index:4;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 0;font-size:13px;font-weight:700;color:var(--ink);transition:color .3s}
+header.lt{color:#fff}
+svg#ch{position:absolute;left:50%;top:50%;width:min(75vmin,754px);height:min(75vmin,754px);margin:calc(min(75vmin,754px)/-2) 0 0 calc(min(75vmin,754px)/-2);overflow:visible}
+#all{transform-box:view-box;transform-origin:200px 210px}
+#s2{position:absolute;inset:0;z-index:3;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;color:#fff;opacity:0;pointer-events:none}
+#s2.live{pointer-events:auto}
+#s2 h2{margin:0;font-weight:500;font-size:clamp(20px,3.2vw,40px);line-height:1.2;letter-spacing:-.02em;max-width:22ch}
+#s2 h2 span{opacity:.18;transition:opacity .25s}#s2 h2 span.on{opacity:1}#s2 h2 span.hl.on{color:#4aa3ff}
+#s2 small{font-size:11px;letter-spacing:.08em;opacity:.7}
+.proj{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,28px);max-width:900px;width:100%}
+.proj li{border-top:1px solid rgba(255,255,255,.35);padding-top:10px;text-align:left;display:flex;flex-direction:column;gap:3px}
+.proj b{font-size:clamp(13px,1.4vw,18px)}.proj span{font-size:clamp(11px,1.1vw,14px);opacity:.7}
+.sk{margin:0;font-size:clamp(12px,1.2vw,15px);opacity:.8;max-width:60ch}
+.mail{color:#fff;font-weight:700;font-size:clamp(14px,1.5vw,18px)}.mail:focus-visible{outline:2px solid #4aa3ff;outline-offset:3px}
+@media (max-width:640px){.proj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,40px);align-items:center;font-size:clamp(14px,1.7vw,22px);opacity:.85}
+.logos b{font-weight:700}
+.hint{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-align:center;z-index:4;font-size:12px;font-weight:700;color:var(--ink);transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){#s2 h2 span{transition:none}}
