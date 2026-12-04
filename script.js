@@ -4,6 +4,7 @@ $("tx").innerHTML=words.map((w,i)=>`<span class="${/^React/.test(w)?"hl":""}">${
 const sp=[...document.querySelectorAll("#tx span")];
 const m=$("m"),gl=$("gl"),all=$("all"),s2=$("s2"),hd=$("hd"),hint=$("hint"),pl=$("pl"),pr=$("pr");
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const hasFinePointer=matchMedia("(hover: hover) and (pointer: fine)").matches;
 let target=0,cur=0,px=0,py=0;
 const prog=()=>{const t=$("track");return cl(scrollY/(t.offsetHeight-innerHeight))};
 addEventListener("scroll",()=>target=prog(),{passive:true});
@@ -11,6 +12,22 @@ addEventListener("pointermove",e=>{px=(e.clientX/innerWidth-.5)*2;py=(e.clientY/
 const ease=t=>t*t*(3-2*t);
 let ex=0,ey=0,blinkT=-1e4,nextBlink=1200;
 const lids=[...document.querySelectorAll(".lid")],lashes=[...document.querySelectorAll(".lash")];
+const projectCards=[...document.querySelectorAll(".project-card")];
+if(!still&&hasFinePointer){
+ projectCards.forEach(card=>{
+  card.addEventListener("pointermove",e=>{
+   const rect=card.getBoundingClientRect();
+   const x=(e.clientX-rect.left)/rect.width-.5;
+   const y=(e.clientY-rect.top)/rect.height-.5;
+   card.style.setProperty("--tilt-x",`${x*7}deg`);
+   card.style.setProperty("--tilt-y",`${y*-7}deg`);
+  });
+  card.addEventListener("pointerleave",()=>{
+   card.style.setProperty("--tilt-x","0deg");
+   card.style.setProperty("--tilt-y","0deg");
+  });
+ });
+}
 function frame(){
  cur=still?target:cur+(target-cur)*.12;
  const p=cur,a=ease(cl(p/.28)),b=cl((p-.28)/.5),c=cl((p-.76)/.2);
