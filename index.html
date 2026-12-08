@@ -6,7 +6,17 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <div id="track"><div id="stick">
-<header id="hd">Aryan Raj</header>
+<header id="hd">
+ <span class="brand">Aryan Raj</span>
+ <nav class="section-nav" aria-label="Portfolio sections">
+  <a href="#home">Home</a>
+  <a href="#about">About Me</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
 <svg id="ch" viewBox="0 10 400 400" role="img" aria-label="Cartoon character whose mouth opens wider as you scroll">
  <g id="all">
   <path d="M124 272L118 200C118 120 160 104 200 104C240 104 282 120 282 200L276 272Q274 288 258 288L142 288Q126 288 124 272Z" fill="#0d0708"/>
@@ -26,11 +36,33 @@
  </g>
 </svg>
 <main id="s2" aria-label="Portfolio sections">
- <section class="section section-intro" aria-labelledby="tx">
+ <section id="home" class="section section-intro" aria-labelledby="tx">
   <h2 id="tx"></h2>
  </section>
 
- <section class="section section-projects" aria-labelledby="projects-heading">
+ <section id="about" class="section section-about" aria-labelledby="about-heading">
+  <h3 id="about-heading">About Me</h3>
+  <div class="about-layout">
+   <p class="about-lead">I build thoughtful digital experiences that are fast, accessible, and easy to use.</p>
+   <p class="about-copy">I am Aryan Raj, a frontend developer focused on responsive interfaces and engaging web applications. I enjoy turning ideas into polished products with clean code, strong visual design, and useful interactions.</p>
+  </div>
+ </section>
+
+ <section id="skills" class="section section-skills" aria-labelledby="skills-heading">
+  <h3 id="skills-heading">Skills</h3>
+  <div class="skill-grid" aria-label="Technical skills">
+   <span>JavaScript</span>
+   <span>React.js</span>
+   <span>HTML</span>
+   <span>CSS</span>
+   <span>Express.js</span>
+   <span>MongoDB</span>
+   <span>SQL</span>
+   <span>Git</span>
+  </div>
+ </section>
+
+ <section id="projects" class="section section-projects" aria-labelledby="projects-heading">
   <h3 id="projects-heading">Selected Projects</h3>
   <div class="project-showcase">
    <article class="project-card">
@@ -83,12 +115,16 @@
   </div>
  </section>
 
- <section class="section section-skills" aria-labelledby="skills-heading">
-  <h3 id="skills-heading">Skills</h3>
-  <p class="sk">JavaScript · React.js · HTML · CSS · Express.js · MongoDB · SQL · Git</p>
+ <section id="education" class="section section-education" aria-labelledby="education-heading">
+  <h3 id="education-heading">Education</h3>
+  <div class="education-card">
+   <p class="education-period">Bachelor's Degree</p>
+   <h4>Computer Science &amp; Engineering</h4>
+   <p>Gandhi Engineering College, Odisha</p>
+  </div>
  </section>
 
- <section class="section section-contact" aria-labelledby="contact-heading">
+ <section id="contact" class="section section-contact" aria-labelledby="contact-heading">
   <h3 id="contact-heading">Contact</h3>
   <a class="mail" href="mailto:aryanrajssm2005@gmail.com">aryanrajssm2005@gmail.com</a>
  </section>
